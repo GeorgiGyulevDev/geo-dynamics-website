@@ -443,7 +443,17 @@
         <span>with Geo Dynamics.</span>
       </p>
   
-      <form class="contact-form" data-contact-form>
+      <form
+        class="contact-form"
+        data-contact-form
+        action="https://formspree.io/f/mdaqaokg"
+        method="POST"
+      >
+        <input
+          type="hidden"
+          name="_subject"
+          value="[Geo Dynamics] Contact Request"
+        >
         <div class="contact-form__row">
           <label>
             Your name
@@ -513,7 +523,11 @@
         </button>
       
         <p class="form-success" data-form-success hidden>
-          Thank you. Your message has been prepared successfully.
+          Thank you. Your message has been sent successfully.
+        </p>
+        
+        <p class="form-error" data-form-error hidden>
+          We could not send your message. Please try again.
         </p>
       </form>
     </div>

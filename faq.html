@@ -287,6 +287,21 @@
       box-shadow: 0 0 0 3px rgba(91,192,120,.13);
     }
 
+    .form-error {
+      margin: 0;
+      padding: 14px 16px;
+      border: 1px solid rgba(222, 31, 52, .42);
+      border-radius: 14px;
+      background: rgba(222, 31, 52, .09);
+      color: #ff7180;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .form-submit-status {
+      transition: opacity .22s ease;
+    }
+
     .footer .footer-current {
       color: var(--green);
       pointer-events: none;
@@ -641,7 +656,17 @@
               opportunity, include the most important context.
             </p>
 
-            <form class="faq-mini-form">
+            <form
+              class="faq-mini-form"
+              data-faq-form
+              action="https://formspree.io/f/mlgqgegw"
+              method="POST"
+            >
+              <input
+                    type="hidden"
+                    name="_subject"
+                    value="[Geo Dynamics] FAQ Question"
+              >
               <input type="text" name="name" placeholder="Your name" required />
               <input type="email" name="email" placeholder="Your email" required />
               <textarea name="question" placeholder="Write your question..." required></textarea>
@@ -649,6 +674,14 @@
               <button class="button button-reset" type="submit">
                 Send Question <span>→</span>
               </button>
+              
+              <p class="form-success" data-faq-success hidden>
+                Thank you. Your question has been sent successfully.
+              </p>
+              
+              <p class="form-error" data-faq-error hidden>
+                We could not send your question. Please try again.
+              </p>
             </form>
           </div>
         </div>

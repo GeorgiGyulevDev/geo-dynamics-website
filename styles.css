@@ -1272,6 +1272,17 @@ h3 {
   line-height: 1.55;
 }
 
+.form-error {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(222, 31, 52, .42);
+  border-radius: 14px;
+  background: rgba(222, 31, 52, .09);
+  color: #ff7180;
+  font-weight: 700;
+  text-align: center;
+}
+
 .venture-name-field[hidden] {
   display: none;
 }
