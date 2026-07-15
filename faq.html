@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>FAQ — Geo Dynamics</title>
+  <meta name="description" content="Frequently asked questions about Geo Dynamics, our ventures, partnerships, innovation approach and long-term impact model." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Geo Dynamics Ltd." />
+
+  <link rel="canonical" href="https://geodynamicsonline.com/faq.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Geo Dynamics" />
+  <meta property="og:title" content="FAQ — Geo Dynamics" />
+  <meta property="og:description" content="Questions and answers about Geo Dynamics, our ventures and how we build long-term impact." />
+  <meta property="og:url" content="https://geodynamicsonline.com/faq.html" />
+  <meta property="og:image" content="https://geodynamicsonline.com/assets/og-image.png" />
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon.png" />
+  <meta name="theme-color" content="#03060a" />
+
+  <link rel="preload" as="image" href="/assets/faq-hero.png" />
+  <link rel="preload" as="image" href="/assets/geo-logo-dark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .simple-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(20px, 4vw, 56px);
+      background: linear-gradient(180deg, rgba(2,5,9,.88), rgba(2,5,9,.32), transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .faq-hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px;
+      background: #03060a;
+    }
+
+    .faq-hero__media,
+    .faq-hero__overlay {
+      position: absolute;
+      inset: 0;
+    }
+
+    .faq-hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% center;
+      opacity: .98;
+    }
+
+    .faq-hero__overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(3,6,10,.98) 0%,
+          rgba(3,6,10,.94) 26%,
+          rgba(3,6,10,.72) 48%,
+          rgba(3,6,10,.18) 78%,
+          rgba(3,6,10,.04) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(3,6,10,.12) 0%,
+          rgba(3,6,10,.04) 52%,
+          #03060a 100%
+        );
+    }
+
+    .faq-hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+    }
+
+    .faq-hero h1 {
+      margin: 0 0 22px;
+      font-size: clamp(46px, 7vw, 86px);
+      line-height: .96;
+      letter-spacing: -.06em;
+      text-transform: uppercase;
+    }
+
+    .faq-hero h1 span {
+      display: block;
+      color: var(--green);
+    }
+
+    .faq-hero p {
+      margin: 0;
+      max-width: 560px;
+      color: rgba(255,255,255,.78);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .faq-content {
+      padding: 90px 0 110px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(91,192,120,.10), transparent 30%),
+        radial-gradient(circle at 82% 30%, rgba(48,151,239,.08), transparent 30%),
+        #03060a;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-intro {
+      position: sticky;
+      top: 120px;
+    }
+
+    .faq-intro h2 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 3vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+
+    .faq-intro h2 span {
+      color: var(--green);
+    }
+
+    .faq-intro p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+      overflow: hidden;
+      transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+
+    .faq-item:hover,
+    .faq-item[open] {
+      border-color: rgba(91,192,120,.38);
+      box-shadow: 0 18px 54px rgba(0,0,0,.22);
+      background:
+        radial-gradient(circle at 92% 18%, rgba(91,192,120,.10), transparent 30%),
+        linear-gradient(135deg, rgba(255,255,255,.065), rgba(255,255,255,.026));
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(91,192,120,.34);
+      color: var(--green);
+      font-size: 22px;
+      line-height: 1;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .faq-item[open] summary::after {
+      content: "–";
+      background: rgba(91,192,120,.10);
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 24px 24px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .faq-answer p {
+      margin: 0 0 14px;
+    }
+
+    .faq-answer p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-answer strong {
+      color: rgba(255,255,255,.88);
+    }
+
+    .faq-question-box {
+      margin-top: 44px;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(91,192,120,.25);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(91,192,120,.12), transparent 32%),
+        rgba(8,15,22,.68);
+    }
+
+    .faq-question-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 2.6vw, 36px);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .faq-question-box h2 span {
+      color: var(--green);
+    }
+
+    .faq-question-box p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .faq-mini-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-mini-form input,
+    .faq-mini-form textarea {
+      width: 100%;
+      min-height: 54px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.045);
+      color: var(--text);
+      padding: 15px 16px;
+      font: inherit;
+      outline: none;
+    }
+
+    .faq-mini-form textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .faq-mini-form input:focus,
+    .faq-mini-form textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(91,192,120,.13);
+    }
+
+    .footer .footer-current {
+      color: var(--green);
+      pointer-events: none;
+      font-weight: 800;
+    }
+
+    .faq-hero .eyebrow,
+    .legal-hero .eyebrow,
+    .faq-intro .eyebrow,
+    .legal-intro .eyebrow {
+    margin: 0 0 14px;
+    color: var(--green);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-intro {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .simple-header {
+        height: 72px;
+        padding-inline: 14px;
+      }
+
+      .faq-hero {
+        min-height: 560px;
+        align-items: flex-end;
+        padding-bottom: 78px;
+      }
+
+      .faq-hero__media img {
+        object-position: 64% center;
+      }
+
+      .faq-content {
+        padding: 64px 0 82px;
+      }
+
+      .faq-item summary {
+        padding: 20px;
+        font-size: 15px;
+      }
+
+      .faq-answer {
+        padding: 0 20px 22px;
+      }
+
+      .faq-question-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="simple-header">
+    <a class="brand" href="index.html" aria-label="Back to Geo Dynamics home">
+      <img src="assets/geo-logo-dark.png" alt="Geo Dynamics logo" />
+    </a>
+  </header>
+
+  <main>
+    <section class="faq-hero">
+      <div class="faq-hero__media" aria-hidden="true">
+        <img src="assets/faq-hero.png" alt="" />
+      </div>
+      <div class="faq-hero__overlay"></div>
+
+      <div class="container faq-hero__content reveal">
+        <p class="eyebrow">Geo Dynamics Ltd.</p>
+        <h1>
+          Questions that
+          <span>build clarity.</span>
+        </h1>
+        <p>
+          Learn how Geo Dynamics approaches innovation, partnerships, venture building
+          and long-term impact across technology, infrastructure and biotechnology.
+        </p>
+      </div>
+    </section>
+
+    <section class="faq-content">
+      <div class="container faq-layout">
+        <aside class="faq-intro reveal">
+          <p class="eyebrow">How we think</p>
+          <h2>Not just projects. <span>Future systems.</span></h2>
+          <p>
+            Geo Dynamics is built around the idea that meaningful ventures should solve
+            real problems, connect strong partners and create value that can grow for years.
+          </p>
+        </aside>
+
+        <div>
+            <div class="faq-list reveal">
+
+                <details class="faq-item" open>
+                  <summary>What is Geo Dynamics?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Geo Dynamics Ltd. is a venture-building company focused on creating businesses
+                      capable of generating long-term technological, economic and social value.
+                    </p>
+              
+                    <p>
+                      Rather than operating within a single industry, we build ventures across
+                      multiple sectors where innovation has the potential to solve meaningful
+                      challenges and create sustainable impact.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>How does Geo Dynamics create long-term value?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      We believe that meaningful businesses are built around solving real problems,
+                      not chasing short-term trends.
+                    </p>
+              
+                    <p>
+                      Every venture is designed as an ecosystem where technology, strategic
+                      partnerships, sustainable infrastructure and innovation work together to
+                      generate value that can continue growing for decades.
+                    </p>
+              
+                    <p>
+                      Our objective is not simply to launch companies, but to build businesses
+                      capable of creating lasting economic and societal impact.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>What makes Geo Dynamics different?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Geo Dynamics is not built around products.
+                    </p>
+              
+                    <p>
+                      It is built around solving meaningful problems.
+                    </p>
+              
+                    <p>
+                      Every venture begins by identifying a structural challenge and designing an
+                      ecosystem capable of creating lasting value.
+                    </p>
+              
+                    <p>
+                      Rather than pursuing short-term opportunities, we focus on projects that have
+                      the potential to improve industries, strengthen communities and remain
+                      relevant for decades.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>How do you choose new ventures?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      We look for opportunities where innovation can create disproportionate
+                      long-term value.
+                    </p>
+              
+                    <p>
+                      This often means combining emerging technologies, underutilized resources,
+                      sustainable business models, strategic partnerships and scalable
+                      infrastructure into ventures capable of generating both economic and
+                      social impact.
+                    </p>
+              
+                    <p>
+                      Every project must solve a meaningful problem and have the potential to grow
+                      beyond its initial market.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>What type of ventures do you build?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Our ventures span multiple industries including artificial intelligence,
+                      biotechnology, sustainable mobility, functional nutrition, digital platforms,
+                      clean infrastructure and emerging technologies.
+                    </p>
+              
+                    <p>
+                      While every project is different, they all share one principle:
+                      creating long-term value through innovation.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>What is the vision behind Exotic Dairy?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Exotic Dairy aims to pioneer a new generation of functional nutrition based
+                      on underutilized natural resources such as camel and donkey milk.
+                    </p>
+              
+                    <p>
+                      The venture combines research, biotechnology, sustainable farming and
+                      premium food production to develop products with significant nutritional
+                      and functional benefits.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>What problem does TRAKIAI aim to solve?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      TRAKIAI is designed to rethink how future mobility infrastructure should
+                      operate.
+                    </p>
+              
+                    <p>
+                      By combining renewable energy, AI technologies, energy storage and smart
+                      services, the project transforms charging infrastructure into a productive,
+                      sustainable and scalable ecosystem.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>Are you looking for strategic partners?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Absolutely.
+                    </p>
+              
+                    <p>
+                      We actively seek partnerships with companies, universities, researchers,
+                      institutions and investors who share our long-term vision.
+                    </p>
+              
+                    <p>
+                      We believe the strongest ventures are created through collaboration rather
+                      than isolation.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>Can I submit my own project or idea?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Yes.
+                    </p>
+              
+                    <p>
+                      We welcome ambitious ideas that solve meaningful problems and have the
+                      potential to become scalable businesses.
+                    </p>
+              
+                    <p>
+                      Every proposal is evaluated based on its long-term potential, innovation,
+                      strategic fit and possible impact.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>Do you work with investors?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Yes.
+                    </p>
+              
+                    <p>
+                      Geo Dynamics collaborates with investors who are interested in supporting
+                      long-term innovation, infrastructure and venture development.
+                    </p>
+              
+                    <p>
+                      We value partnerships built on transparency, shared vision and sustainable
+                      growth rather than short-term financial objectives.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>What happens after I submit the contact form?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Every inquiry is reviewed personally.
+                    </p>
+              
+                    <p>
+                      Depending on the subject, we may request additional information, schedule an
+                      introductory meeting or begin evaluating a potential collaboration.
+                    </p>
+              
+                    <p>
+                      Our goal is to ensure that every meaningful opportunity receives proper
+                      consideration.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>Where is Geo Dynamics based?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Geo Dynamics is headquartered in Bulgaria and develops projects with an
+                      international perspective.
+                    </p>
+              
+                    <p>
+                      While many ventures begin locally, our ambition is to build scalable
+                      businesses capable of creating value across Europe and beyond.
+                    </p>
+                  </div>
+                </details>
+              
+                <details class="faq-item">
+                  <summary>Is my idea confidential?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Yes.
+                    </p>
+              
+                    <p>
+                      We treat all submitted information with professionalism and discretion.
+                    </p>
+              
+                    <p>
+                      If a project progresses to more detailed discussions, additional
+                      confidentiality agreements can be established where appropriate.
+                    </p>
+                  </div>
+                </details>
+              
+              </div>
+
+          <div class="faq-question-box reveal">
+            <h2>Have another <span>question?</span></h2>
+            <p>
+              Send us a short question or idea. If it is connected to a venture, partnership or investment
+              opportunity, include the most important context.
+            </p>
+
+            <form class="faq-mini-form">
+              <input type="text" name="name" placeholder="Your name" required />
+              <input type="email" name="email" placeholder="Your email" required />
+              <textarea name="question" placeholder="Write your question..." required></textarea>
+
+              <button class="button button-reset" type="submit">
+                Send Question <span>→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" aria-label="Back to Geo Dynamics home">
+          <img src="assets/geo-logo-dark.png" alt="Geo Dynamics logo" class="footer-logo" loading="lazy" decoding="async" />
+        </a>
+        <p>
+          We build and scale ventures that create real impact through innovation,
+          sustainability and long-term thinking.
+        </p>
+      </div>
+
+      <div>
+        <h3>Location</h3>
+        <p class="footer-contact-location">
+          Bulgaria • Europe
+        </p>
+      </div>
+
+      <div>
+        <h3>Resources</h3>
+        <a class="footer-current" href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Geo Dynamics Ltd. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const faqItems = document.querySelectorAll(".faq-item");
+  
+    faqItems.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+  
+        faqItems.forEach((otherItem) => {
+          if (otherItem !== item) {
+            otherItem.removeAttribute("open");
+          }
+        });
+      });
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

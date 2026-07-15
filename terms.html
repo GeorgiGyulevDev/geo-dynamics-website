@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Terms & Conditions — Geo Dynamics</title>
+  <meta name="description" content="Terms and conditions for using the Geo Dynamics website, including intellectual property, external links, disclaimers and governing law." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Geo Dynamics Ltd." />
+
+  <link rel="canonical" href="https://geodynamicsonline.com/terms.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Geo Dynamics" />
+  <meta property="og:title" content="Terms & Conditions — Geo Dynamics" />
+  <meta property="og:description" content="Terms and conditions for using the Geo Dynamics website." />
+  <meta property="og:url" content="https://geodynamicsonline.com/terms.html" />
+  <meta property="og:image" content="https://geodynamicsonline.com/assets/og-image.png" />
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon.png" />
+  <meta name="theme-color" content="#03060a" />
+
+  <link rel="preload" as="image" href="/assets/faq-hero.png" />
+  <link rel="preload" as="image" href="/assets/geo-logo-dark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .simple-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(20px, 4vw, 56px);
+      background: linear-gradient(180deg, rgba(2,5,9,.88), rgba(2,5,9,.32), transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .legal-hero {
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px;
+      background: #03060a;
+    }
+
+    .legal-hero__media,
+    .legal-hero__overlay {
+      position: absolute;
+      inset: 0;
+    }
+
+    .legal-hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% center;
+      opacity: .95;
+    }
+
+    .legal-hero__overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(3,6,10,.98) 0%,
+          rgba(3,6,10,.94) 26%,
+          rgba(3,6,10,.74) 48%,
+          rgba(3,6,10,.20) 78%,
+          rgba(3,6,10,.04) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(3,6,10,.12) 0%,
+          rgba(3,6,10,.04) 52%,
+          #03060a 100%
+        );
+    }
+
+    .legal-hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+    }
+
+    .legal-hero h1 {
+      margin: 0 0 22px;
+      font-size: clamp(46px, 7vw, 86px);
+      line-height: .96;
+      letter-spacing: -.06em;
+      text-transform: uppercase;
+    }
+
+    .legal-hero h1 span {
+      display: block;
+      color: var(--green);
+    }
+
+    .legal-hero p {
+      margin: 0;
+      max-width: 560px;
+      color: rgba(255,255,255,.78);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .legal-content {
+      padding: 90px 0 110px;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(91,192,120,.10), transparent 30%),
+        radial-gradient(circle at 82% 30%, rgba(48,151,239,.08), transparent 30%),
+        #03060a;
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .legal-intro {
+      position: sticky;
+      top: 120px;
+    }
+
+    .legal-intro h2 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 3vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      text-transform: uppercase;
+    }
+
+    .legal-intro h2 span {
+      color: var(--green);
+    }
+
+    .legal-intro p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .legal-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .legal-card {
+      padding: 26px 28px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+      box-shadow: 0 18px 54px rgba(0,0,0,.16);
+    }
+
+    .legal-card:hover {
+      border-color: rgba(91,192,120,.32);
+      background:
+        radial-gradient(circle at 92% 18%, rgba(91,192,120,.09), transparent 30%),
+        linear-gradient(135deg, rgba(255,255,255,.065), rgba(255,255,255,.026));
+    }
+
+    .legal-card__number {
+      display: inline-flex;
+      margin-bottom: 14px;
+      color: var(--green);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .legal-card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 2vw, 30px);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+
+    .legal-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .legal-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-update {
+      margin-top: 18px;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(91,192,120,.25);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(91,192,120,.12), transparent 32%),
+        rgba(8,15,22,.68);
+    }
+
+    .legal-update h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 2.6vw, 36px);
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .legal-update h2 span {
+      color: var(--green);
+      display: block;
+    }
+
+    .legal-update p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .footer .footer-current {
+      color: var(--green);
+      pointer-events: none;
+      font-weight: 800;
+    }
+
+    .faq-hero .eyebrow,
+    .legal-hero .eyebrow,
+    .faq-intro .eyebrow,
+    .legal-intro .eyebrow {
+    margin: 0 0 14px;
+    color: var(--green);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .legal-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .legal-intro {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .simple-header {
+        height: 72px;
+        padding-inline: 14px;
+      }
+
+      .legal-hero {
+        min-height: 540px;
+        align-items: flex-end;
+        padding-bottom: 78px;
+      }
+
+      .legal-hero__media img {
+        object-position: 64% center;
+      }
+
+      .legal-content {
+        padding: 64px 0 82px;
+      }
+
+      .legal-card {
+        padding: 22px;
+      }
+
+      .legal-update {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="simple-header">
+    <a class="brand" href="index.html" aria-label="Back to Geo Dynamics home">
+      <img src="assets/geo-logo-dark.png" alt="Geo Dynamics logo" />
+    </a>
+  </header>
+
+  <main>
+    <section class="legal-hero">
+      <div class="legal-hero__media" aria-hidden="true">
+        <img src="assets/faq-hero.png" alt="" />
+      </div>
+      <div class="legal-hero__overlay"></div>
+
+      <div class="container legal-hero__content reveal">
+        <p class="eyebrow">Geo Dynamics Ltd.</p>
+        <h1>
+          Terms &
+          <span>Conditions.</span>
+        </h1>
+        <p>
+          Everything published on this website reflects our commitment to transparency,
+          responsible innovation and long-term value creation.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-content">
+      <div class="container legal-layout">
+        <aside class="legal-intro reveal">
+          <p class="eyebrow">Website Terms</p>
+          <h2>Clear rules. <span>Responsible use.</span></h2>
+          <p>
+            These Terms explain how this website may be used, how our content is protected
+            and what users should expect when interacting with Geo Dynamics.
+          </p>
+        </aside>
+
+        <div class="legal-list reveal">
+          <article class="legal-card">
+            <span class="legal-card__number">01</span>
+            <h2>Acceptance</h2>
+            <p>
+              By accessing or using this website, you agree to comply with these Terms & Conditions
+              and all applicable laws and regulations.
+            </p>
+            <p>
+              If you do not agree with these Terms, please discontinue use of this website.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">02</span>
+            <h2>Purpose of this Website</h2>
+            <p>
+              The Geo Dynamics website is intended to provide information about the company,
+              its ventures, technologies, research activities, strategic partnerships and future initiatives.
+            </p>
+            <p>
+              Nothing on this website should be interpreted as legal, financial or investment advice.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">03</span>
+            <h2>Intellectual Property</h2>
+            <p>
+              Unless otherwise stated, all logos, branding, graphics, software concepts, designs,
+              images, videos, text, documents and original materials displayed on this website remain
+              the intellectual property of Geo Dynamics Ltd. or their respective owners.
+            </p>
+            <p>
+              No material may be copied, reproduced, distributed, modified or used for commercial purposes
+              without prior written permission.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">04</span>
+            <h2>Future Concepts & Forward-Looking Information</h2>
+            <p>
+              Some content published on this website describes concepts, research initiatives,
+              projects or ventures that are currently under development.
+            </p>
+            <p>
+              Specifications, timelines, technologies, partnerships and business models may evolve
+              as projects progress. Nothing presented on this website constitutes a contractual commitment
+              unless explicitly stated.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">05</span>
+            <h2>External Links</h2>
+            <p>
+              Our website may contain links to venture websites, research institutions, partners
+              or third-party services.
+            </p>
+            <p>
+              Geo Dynamics Ltd. is not responsible for the content, privacy practices or availability
+              of external websites.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">06</span>
+            <h2>Disclaimer</h2>
+            <p>
+              The information published on this website is provided for general informational purposes only.
+            </p>
+            <p>
+              While we strive to keep all information accurate and up to date, Geo Dynamics Ltd. makes
+              no warranties regarding completeness, accuracy or uninterrupted availability of the website
+              or its content.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">07</span>
+            <h2>Limitation of Liability</h2>
+            <p>
+              To the fullest extent permitted by applicable law, Geo Dynamics Ltd. shall not be liable
+              for any direct, indirect, incidental, consequential or special damages arising from the use
+              of this website or reliance upon its content.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">08</span>
+            <h2>Governing Law</h2>
+            <p>
+              These Terms & Conditions shall be governed by and interpreted in accordance with the laws
+              of the Republic of Bulgaria.
+            </p>
+            <p>
+              Any disputes relating to these Terms shall be subject to the competent Bulgarian courts.
+            </p>
+          </article>
+
+          <article class="legal-card">
+            <span class="legal-card__number">09</span>
+            <h2>Contact</h2>
+            <p>
+              If you have questions regarding these Terms & Conditions, please contact Geo Dynamics
+              through the official contact form available on our website.
+            </p>
+          </article>
+
+          <div class="legal-update">
+            <h2>
+              Last updated
+              <span>July 2026</span>
+            </h2>
+            <p>
+              These Terms & Conditions may be revised periodically to reflect changes in legislation,
+              business operations, website functionality or company policies. The latest version will
+              always be available on this page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" aria-label="Back to Geo Dynamics home">
+          <img src="assets/geo-logo-dark.png" alt="Geo Dynamics logo" class="footer-logo" loading="lazy" decoding="async" />
+        </a>
+        <p>
+          We build and scale ventures that create real impact through innovation,
+          sustainability and long-term thinking.
+        </p>
+      </div>
+
+      <div>
+        <h3>Location</h3>
+        <p class="footer-contact-location">
+          Bulgaria • Europe
+        </p>
+      </div>
+
+      <div>
+        <h3>Resources</h3>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a class="footer-current" href="terms.html">Terms & Conditions</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Geo Dynamics Ltd. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
